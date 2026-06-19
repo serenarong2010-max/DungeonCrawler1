@@ -1,0 +1,280 @@
+:root {
+  color-scheme: dark;
+  --ink: #e8e1cf;
+  --muted: #a7a090;
+  --blood: #b63a31;
+  --amber: #d89f44;
+  --moss: #627e4f;
+  --steel: #52616f;
+  --night: #07080b;
+  --panel: #15171b;
+  --line: #343841;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 8%, rgba(98, 126, 79, .22), transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(182, 58, 49, .18), transparent 32%),
+    #050609;
+  color: var(--ink);
+  font-family: "Courier New", monospace;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  width: min(1440px, 100vw);
+  height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  padding: 14px;
+}
+
+.game-wrap {
+  position: relative;
+  height: calc(100vh - 28px);
+  border: 2px solid #2a2d35;
+  background: #020304;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.hud {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+}
+
+.hud section,
+.choice-panel,
+.start-panel {
+  border: 2px solid var(--line);
+  background: rgba(21, 23, 27, .94);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03);
+}
+
+.hud section {
+  padding: 12px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1;
+  color: #f0c36c;
+  text-shadow: 4px 4px 0 #341412;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #f0c36c;
+  text-transform: uppercase;
+}
+
+.watch {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#timeLeft {
+  font-size: 34px;
+  color: #f4efe1;
+}
+
+small,
+.stats span,
+.controls span {
+  color: var(--muted);
+}
+
+.bar {
+  height: 10px;
+  margin-top: 8px;
+  background: #050609;
+  border: 1px solid #31343d;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--moss), var(--amber), var(--blood));
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+li {
+  margin: 0 0 6px;
+}
+
+#log {
+  max-height: 180px;
+  overflow: auto;
+}
+
+#log li {
+  color: #c9c0ac;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.choice-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  width: min(620px, calc(100% - 32px));
+  transform: translateX(-50%);
+  padding: 16px;
+  z-index: 4;
+}
+
+.choice-panel p {
+  margin-bottom: 12px;
+  color: #f3ecd8;
+}
+
+.choice-actions,
+.gender-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  min-height: 40px;
+  border: 2px solid #454957;
+  background: #222832;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover,
+button.selected {
+  border-color: #f0c36c;
+  background: #3b2d22;
+}
+
+button.primary {
+  width: 100%;
+  background: #71322d;
+  border-color: #d89f44;
+}
+
+.start-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: min(560px, calc(100% - 32px));
+  transform: translate(-50%, -50%);
+  padding: 22px;
+}
+
+.start-panel p {
+  margin: 14px 0;
+  color: #cfc6b2;
+  line-height: 1.45;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 2px solid #3a3d46;
+  background: #07080b;
+  color: var(--ink);
+}
+
+.gender-row {
+  margin-bottom: 14px;
+}
+
+.gender-row button {
+  flex: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .game-wrap,
+  canvas {
+    height: 68vh;
+  }
+
+  .hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 8px;
+  }
+
+  .hud {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}

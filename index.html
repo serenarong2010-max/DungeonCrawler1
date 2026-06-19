@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchfall Dungeon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="game-wrap" aria-label="Watchfall Dungeon game">
+      <canvas id="game" width="960" height="640"></canvas>
+      <div id="choicePanel" class="choice-panel hidden">
+        <p id="choiceText"></p>
+        <div class="choice-actions">
+          <button id="befriendBtn">Befriend</button>
+          <button id="betrayBtn">Betray</button>
+        </div>
+      </div>
+      <div id="startPanel" class="start-panel">
+        <h1>Watchfall Dungeon</h1>
+        <p>You wake at the mouth of a dungeon that keeps rebuilding itself. Your watch still ticks. The stone dagger in your hand is already warm.</p>
+        <label for="heroName">Name</label>
+        <input id="heroName" maxlength="14" value="Ari">
+        <div class="gender-row" aria-label="Choose character">
+          <button class="selected" data-gender="female">Female</button>
+          <button data-gender="male">Male</button>
+        </div>
+        <button id="startBtn" class="primary">Enter the first room</button>
+      </div>
+      <div id="endPanel" class="start-panel hidden">
+        <h1 id="endTitle">The Watch Stops</h1>
+        <p id="endText"></p>
+        <button id="restartBtn" class="primary">Try again</button>
+      </div>
+    </section>
+
+    <aside class="hud">
+      <section>
+        <h2>Watch</h2>
+        <div class="watch">
+          <span id="timeLeft">02:00</span>
+          <small id="roomDepth">Depth 1</small>
+        </div>
+        <div class="bar"><span id="darknessBar"></span></div>
+      </section>
+
+      <section class="stats">
+        <h2>Survival</h2>
+        <div><span>Health</span><strong id="hp">100</strong></div>
+        <div><span>Food</span><strong id="food">6</strong></div>
+        <div><span>Water</span><strong id="water">6</strong></div>
+        <div><span>Cores</span><strong id="cores">0</strong></div>
+        <div><span>Gear</span><strong id="gear">Stone dagger</strong></div>
+      </section>
+
+      <section>
+        <h2>Pack</h2>
+        <ul id="pack"></ul>
+      </section>
+
+      <section>
+        <h2>Allies</h2>
+        <ul id="allies"></ul>
+      </section>
+
+      <section>
+        <h2>Controls</h2>
+        <div class="controls">
+          <span>WASD move</span>
+          <span>Space jump</span>
+          <span>E loot / talk</span>
+          <span>F eat</span>
+          <span>R drink</span>
+          <span>H attack</span>
+          <span>J core skill</span>
+          <span>K parry</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Dungeon Log</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
